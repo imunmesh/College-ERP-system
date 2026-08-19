@@ -1,5 +1,6 @@
 import React from 'react';
 import LoadingSpinner from './LoadingSpinner';
+import SpecularButton from './SpecularButton';
 
 const Button = ({
   children,
@@ -13,6 +14,36 @@ const Button = ({
   onClick,
   ...props
 }) => {
+  if (variant === 'specular') {
+    return (
+      <SpecularButton
+        size={size}
+        disabled={disabled || isLoading}
+        onClick={onClick}
+        type={type}
+        className={className}
+        lineColor="#818cf8"
+        baseColor="#4338ca"
+        tint="#4f46e5"
+        tintOpacity={0.85}
+        textColor="#ffffff"
+        {...props}
+      >
+        {isLoading ? (
+          <>
+            <LoadingSpinner size="sm" className="text-current" />
+            <span>Loading...</span>
+          </>
+        ) : (
+          <>
+            {Icon && <Icon className="w-4 h-4 shrink-0" />}
+            {children}
+          </>
+        )}
+      </SpecularButton>
+    );
+  }
+
   const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]';
 
   const variants = {

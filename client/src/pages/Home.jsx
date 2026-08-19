@@ -16,7 +16,10 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FeatureCard from '../components/FeatureCard';
 import Button from '../components/ui/Button';
-import { featuresList, adminData } from '../data/demoData';
+import SpecularButton from '../components/ui/SpecularButton';
+import { featuresList } from '../data/demoData';
+import { Component as ParallaxScrollFeatureSection } from '@/components/ui/parallax-scroll-feature-section';
+import Galaxy from '../components/Galaxy';
 
 const Home = () => {
   const statsList = [
@@ -44,6 +47,17 @@ const Home = () => {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        {/* Galaxy Background Canvas */}
+        <Galaxy
+          mouseRepulsion={true}
+          mouseInteraction={true}
+          density={1.5}
+          glowIntensity={0.5}
+          saturation={0.8}
+          hueShift={240}
+          className="opacity-60 dark:opacity-80"
+        />
+
         {/* Subtle Background Glow Spheres */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/10 dark:bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -69,9 +83,17 @@ const Home = () => {
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                 <Link to="/login" className="w-full sm:w-auto">
-                  <Button variant="primary" size="lg" icon={ArrowRight} className="w-full justify-center shadow-lg shadow-indigo-600/25">
-                    Get Started
-                  </Button>
+                  <SpecularButton
+                    size="lg"
+                    tint="#4f46e5"
+                    tintOpacity={0.9}
+                    lineColor="#a5b4fc"
+                    baseColor="#3730a3"
+                    className="w-full justify-center shadow-lg shadow-indigo-600/30"
+                  >
+                    <span>Get Started</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </SpecularButton>
                 </Link>
                 <a href="#features" className="w-full sm:w-auto">
                   <Button variant="outline" size="lg" className="w-full justify-center">
@@ -97,15 +119,11 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right Graphic Mockup (Desktop ERP Dashboard Preview) */}
+            {/* Right Graphic Mockup */}
             <div className="lg:col-span-5 relative">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                {/* Decorative back card blur */}
                 <div className="absolute -inset-1.5 bg-gradient-to-r from-indigo-600 to-indigo-400 rounded-3xl blur-lg opacity-30 dark:opacity-40 animate-pulse" />
-
-                {/* Mockup Card Container */}
                 <div className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-5">
-                  {/* Mock Header */}
                   <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-3 rounded-full bg-rose-500" />
@@ -120,7 +138,6 @@ const Home = () => {
                     </span>
                   </div>
 
-                  {/* Mini Metric Grid */}
                   <div className="grid grid-cols-2 gap-3">
                     <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
                       <p className="text-[10px] font-semibold uppercase text-slate-400">Attendance Rate</p>
@@ -136,7 +153,6 @@ const Home = () => {
                     </div>
                   </div>
 
-                  {/* Mock Activity Stream */}
                   <div className="space-y-2.5 pt-2">
                     <p className="text-xs font-bold text-slate-700 dark:text-slate-300">Recent College Updates</p>
                     <div className="flex items-center gap-3 p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/40 text-xs">
@@ -161,30 +177,43 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Features Section */}
+      {/* Interactive Parallax Scroll Showcase Section */}
       <section id="features" className="py-16 lg:py-24 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-              Powerful Core Capabilities
-            </h2>
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Designed to Empower Modern Higher Education
-            </h3>
-            <p className="text-slate-600 dark:text-slate-400 text-base">
-              Explore our modular features tailored to bridge administrators, faculty members, and students into one unified digital ecosystem.
-            </p>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center space-y-4">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+            Interactive System Overview
+          </h2>
+          <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Scroll to Explore Core Modules
+          </h3>
+          <p className="text-slate-600 dark:text-slate-400 text-base max-w-2xl mx-auto">
+            Experience our animated parallax showcase highlighting how academics, attendance, and communication flow through College ERP.
+          </p>
+        </div>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuresList.map((feature) => (
-              <FeatureCard
-                key={feature.title}
-                iconName={feature.iconName}
-                title={feature.title}
-                description={feature.description}
-              />
-            ))}
+        {/* Embedded Parallax Scroll Section */}
+        <ParallaxScrollFeatureSection showHero={false} showEnd={false} />
+
+        {/* Modular Grid Features Cards — Ticket Style */}
+        <div className="mt-16 pt-14 border-t border-slate-700/60" style={{ background: 'linear-gradient(to bottom, #0f172a, #0a0a1a)' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <h4 className="text-2xl font-bold text-white">
+                All Feature Modules At A Glance
+              </h4>
+              <p className="text-slate-400 text-sm mt-2">Every module you need — all in one platform.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-16">
+              {featuresList.map((feature, idx) => (
+                <FeatureCard
+                  key={feature.title}
+                  iconName={feature.iconName}
+                  title={feature.title}
+                  description={feature.description}
+                  index={idx}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -254,9 +283,16 @@ const Home = () => {
 
               <div className="pt-4">
                 <Link to="/login">
-                  <Button variant="primary" icon={ArrowRight}>
-                    Access Portal Now
-                  </Button>
+                  <SpecularButton
+                    size="md"
+                    tint="#4f46e5"
+                    tintOpacity={0.9}
+                    lineColor="#a5b4fc"
+                    baseColor="#3730a3"
+                  >
+                    <span>Access Portal Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </SpecularButton>
                 </Link>
               </div>
             </div>

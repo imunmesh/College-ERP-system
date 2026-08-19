@@ -16,7 +16,8 @@ function App() {
       <Router>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login initialMode="login" />} />
+          <Route path="/signup" element={<Login initialMode="signup" />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/faculty/dashboard" element={<FacultyDashboard />} />
           <Route path="/student/dashboard" element={<StudentDashboard />} />
